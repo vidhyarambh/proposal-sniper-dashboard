@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Proposal Sniper — Team Dashboard</title>
+<style>
+  :root{
+    --green:#14a800; --green-600:#0f8c00; --green-50:#eefae9; --green-100:#ddf3d4;
+    --bg:#f6f7f6; --card:#ffffff; --text:#18181b; --text-2:#3f3f46; --muted:#74747c;
+    --border:#ededec; --border-strong:#e2e2e0; --danger:#dc2626; --amber:#b45309;
+    --r:12px; --r-sm:8px; --r-pill:999px;
+    --sh:0 1px 2px rgba(24,24,27,.06),0 8px 24px rgba(24,24,27,.06);
+    --ease:cubic-bezier(.4,0,.2,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:14px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Header */
+  header{
+    display:flex; align-items:center; gap:14px;
+    padding:16px 24px; background:var(--card); border-bottom:1px solid var(--border);
+    position:sticky; top:0; z-index:5;
+  }
+  .logo{width:36px;height:36px;border-radius:var(--r-sm);background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:19px;
+    box-shadow:0 2px 8px rgba(20,168,0,.28)}
+  .h-title{font-size:16px;font-weight:750;letter-spacing:-.01em}
+  .h-sub{font-size:12px;color:var(--muted)}
+  .h-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .updated{font-size:12px;color:var(--muted)}
+  button{font-family:inherit;cursor:pointer}
+  .btn{
+    border:1px solid var(--border-strong); background:#fff; color:var(--text-2);
+    border-radius:var(--r-sm); padding:8px 14px; font-size:13px; font-weight:600;
+    transition:background .15s var(--ease),border-color .15s var(--ease);
+  }
+  .btn:hover{background:var(--bg)}
+  .btn-primary{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 2px 8px rgba(20,168,0,.24)}
+  .btn-primary:hover{background:var(--green-600)}
+
+  main{max-width:1200px;margin:0 auto;padding:24px}
+
+  /* Gate */
+  .gate{max-width:380px;margin:14vh auto;background:var(--card);border:1px solid var(--border);
+    border-radius:var(--r);box-shadow:var(--sh);padding:32px 28px;text-align:center}
+  .gate .logo{margin:0 auto 16px;width:52px;height:52px;font-size:26px;border-radius:var(--r)}
+  .gate h1{margin:0 0 6px;font-size:20px;font-weight:750}
+  .gate p{margin:0 0 18px;color:var(--muted);font-size:13px}
+  .gate input{width:100%;padding:11px 13px;border:1px solid var(--border-strong);border-radius:var(--r-sm);
+    font-size:14px;font-family:inherit;margin-bottom:12px}
+  .gate input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(20,168,0,.16)}
+  .gate .btn-primary{width:100%;padding:11px 0;font-size:14px}
+  .gate-err{color:var(--danger);font-size:12.5px;font-weight:600;min-height:16px;margin-top:10px}
+
+  /* KPI grid */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px}
+  .kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+  .kpi .label{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+  .kpi .val{font-size:28px;font-weight:780;letter-spacing:-.02em;margin-top:6px}
+  .kpi .sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .kpi.accent .val{color:var(--green)}
+
+  /* Cards / sections */
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:22px}
+  .card-h{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border)}
+  .card-h h2{margin:0;font-size:14px;font-weight:700}
+  .card-h .muted{font-size:12px;color:var(--muted)}
+  .card-b{padding:18px}
+
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:760px){.charts{grid-template-columns:1fr}}
+  .chart-title{font-size:13px;font-weight:700;margin:0 0 2px}
+  .chart-sub{font-size:12px;color:var(--muted);margin:0 0 12px}
+  svg .bar{fill:var(--green-100);transition:fill .15s var(--ease)}
+  svg .bar:hover{fill:var(--green)}
+  svg .axis{stroke:var(--border-strong);stroke-width:1}
+  svg text{fill:var(--muted);font-size:9px;font-family:inherit}
+
+  /* Tables */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);
+    font-weight:700;padding:10px 14px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card)}
+  td{padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text-2);white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .scroll{max-height:420px;overflow:auto}
+  .email{color:var(--text);font-weight:600}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--r-pill)}
+  .badge.pro{background:var(--green-50);color:var(--green)}
+  .badge.free{background:#f1f1f1;color:var(--muted)}
+  .chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:var(--r-pill);background:#eef2ff;color:#4338ca}
+  .chip.generate{background:var(--green-50);color:var(--green)}
+  .chip.purchase{background:#fef3c7;color:var(--amber)}
+  .chip.register{background:#e0e7ff;color:#4338ca}
+  .chip.cv_upload{background:#f0f0f0;color:#52525b}
+  .chip.upgrade_click,.chip.lifetime_click{background:#fce7f3;color:#be185d}
+  .tick{color:var(--green);font-weight:700}
+  .dash{color:var(--muted)}
+  .empty{padding:28px;text-align:center;color:var(--muted)}
+  .err-banner{background:#fef2f2;border:1px solid #fecaca;color:var(--danger);padding:12px 16px;border-radius:var(--r-sm);
+    font-size:13px;font-weight:600;margin-bottom:18px}
+  .links{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- ===== GATE ===== -->
+<div id="gate" class="gate">
+  <div class="logo">⚡</div>
+  <h1>Team Dashboard</h1>
+  <p>Enter the admin key to view your customer &amp; usage data.</p>
+  <input id="keyInput" type="password" placeholder="Admin key" autocomplete="off" spellcheck="false" />
+  <button class="btn-primary" id="unlockBtn">Unlock</button>
+  <div class="gate-err" id="gateErr"></div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app" style="display:none">
+  <header>
+    <div class="logo">⚡</div>
+    <div>
+      <div class="h-title">Proposal Sniper — Team Dashboard</div>
+      <div class="h-sub">Live customer &amp; usage analytics</div>
+    </div>
+    <div class="h-actions">
+      <span class="updated" id="updated"></span>
+      <button class="btn" id="refreshBtn">↻ Refresh</button>
+      <button class="btn" id="lockBtn">Lock</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="errBanner"></div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card">
+      <div class="card-h"><h2>Activity — last 14 days</h2></div>
+      <div class="card-b">
+        <div class="charts">
+          <div>
+            <p class="chart-title">Proposals generated</p>
+            <p class="chart-sub" id="genTotal"></p>
+            <div id="chartGen"></div>
+          </div>
+          <div>
+            <p class="chart-title">New signups</p>
+            <p class="chart-sub" id="signTotal"></p>
+            <div id="chartSign"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h2>Customers</h2>
+        <span class="muted" id="userCount"></span>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr>
+            <th>Email</th><th>Status</th><th>Verified</th><th>Proposals</th>
+            <th>CVs</th><th>Joined</th><th>Last active</th>
+          </tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h2>Purchases</h2>
+        <span class="muted">Billing source of truth: <a href="https://app.lemonsqueezy.com" target="_blank" rel="noopener">Lemon Squeezy ↗</a></span>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>When</th><th>Email</th><th>Event</th><th>Device</th></tr></thead>
+          <tbody id="purchasesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Recent activity (tracking)</h2><span class="muted" id="evCount"></span></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>When</th><th>Type</th><th>Email</th><th>IP</th></tr></thead>
+          <tbody id="eventsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="links">
+      Raw data lives in Supabase (<code>app_users</code>, <code>events</code>) ·
+      Revenue &amp; customer names in Lemon Squeezy.
+    </p>
+  </main>
+</div>
+
+<script>
+  // ---- Config ----
+  // NO keys live in this file. The endpoint is called with ONLY the admin key the
+  // viewer types (kept in their own browser's localStorage). The API URL below is
+  // just a public endpoint address, not a secret. Safe to host this file publicly.
+  var ENDPOINT = "https://wdftaxmgtltapbvfhnak.supabase.co/functions/v1/admin";
+  var KEY_STORE = "ups_admin_key";
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function fmtDate(iso){ if(!iso) return "—"; var d=new Date(iso); return d.toLocaleDateString(undefined,{month:"short",day:"numeric"})+", "+d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"}); }
+  function ago(iso){ if(!iso) return "—"; var s=(Date.now()-new Date(iso).getTime())/1000;
+    if(s<60)return "just now"; if(s<3600)return Math.floor(s/60)+"m ago"; if(s<86400)return Math.floor(s/3600)+"h ago"; return Math.floor(s/86400)+"d ago"; }
+
+  function svgBars(values, labels){
+    // Fixed coordinate space + uniform scaling so the date labels stay crisp
+    // (no horizontal stretching).
+    var VW=600, VH=150, pad=24, n=Math.max(values.length,1);
+    var max=Math.max(1,Math.max.apply(null,values));
+    var slot=VW/n, barW=slot*0.58;
+    var bars="", lbls="";
+    for(var i=0;i<values.length;i++){
+      var x=i*slot+(slot-barW)/2;
+      var h=(values[i]/max)*(VH-pad-18);
+      var y=VH-pad-h;
+      bars+='<rect class="bar" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="3"><title>'+labels[i]+': '+values[i]+'</title></rect>';
+      if(i%2===0){ lbls+='<text x="'+(i*slot+slot/2).toFixed(1)+'" y="'+(VH-6)+'" text-anchor="middle">'+labels[i].slice(5)+'</text>'; }
+    }
+    return '<svg width="100%" viewBox="0 0 '+VW+' '+VH+'" style="display:block;max-height:170px">'+
+      '<line class="axis" x1="0" y1="'+(VH-pad)+'" x2="'+VW+'" y2="'+(VH-pad)+'" />'+bars+lbls+'</svg>';
+  }
+
+  function kpi(label, val, sub, accent){
+    return '<div class="kpi'+(accent?' accent':'')+'"><div class="label">'+label+'</div>'+
+      '<div class="val">'+val+'</div>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>';
+  }
+
+  function render(d){
+    var o=d.overview;
+    $("kpis").innerHTML =
+      kpi("Total users", o.total_users, o.new_7d+" new this week") +
+      kpi("Paid", o.paid_users, o.conversion_pct+"% conversion", true) +
+      kpi("Free", o.free_users, "") +
+      kpi("Active (7d)", o.active_7d, "") +
+      kpi("Proposals generated", o.total_proposals, "") +
+      kpi("CVs uploaded", o.total_cvs, "") +
+      kpi("Verified accounts", o.verified_users, o.users_with_email+" with email");
+
+    var gtot=d.series.generations.reduce(function(a,b){return a+b;},0);
+    var stot=d.series.signups.reduce(function(a,b){return a+b;},0);
+    $("genTotal").textContent = gtot+" in the last 14 days";
+    $("signTotal").textContent = stot+" in the last 14 days";
+    $("chartGen").innerHTML = svgBars(d.series.generations, d.series.days);
+    $("chartSign").innerHTML = svgBars(d.series.signups, d.series.days);
+
+    // Customers
+    $("userCount").textContent = d.users.length+" shown";
+    $("usersBody").innerHTML = d.users.length ? d.users.map(function(u){
+      return "<tr>"+
+        '<td class="email">'+esc(u.email||"—")+'</td>'+
+        "<td>"+(u.is_paid?'<span class="badge pro">Pro</span>':'<span class="badge free">Free</span>')+"</td>"+
+        "<td>"+(u.verified?'<span class="tick">✓</span>':'<span class="dash">—</span>')+"</td>"+
+        "<td>"+(u.proposal_count||0)+"</td>"+
+        "<td>"+(u.cv_count||0)+"</td>"+
+        "<td>"+fmtDate(u.created_at)+"</td>"+
+        "<td>"+ago(u.last_active_at)+"</td>"+
+      "</tr>";
+    }).join("") : '<tr><td colspan="7" class="empty">No customers yet.</td></tr>';
+
+    // Purchases
+    $("purchasesBody").innerHTML = d.purchases.length ? d.purchases.map(function(p){
+      var ev=(p.meta&&p.meta.event)?p.meta.event:"purchase";
+      return "<tr><td>"+fmtDate(p.created_at)+'</td><td class="email">'+esc(p.email||"—")+
+        '</td><td><span class="chip purchase">'+esc(ev)+"</span></td><td>"+esc((p.device_id||"—")).slice(0,18)+"</td></tr>";
+    }).join("") : '<tr><td colspan="4" class="empty">No purchases recorded yet.</td></tr>';
+
+    // Events
+    $("evCount").textContent = d.events.length+" shown";
+    $("eventsBody").innerHTML = d.events.length ? d.events.map(function(e){
+      return "<tr><td>"+fmtDate(e.created_at)+'</td><td><span class="chip '+esc(e.type)+'">'+esc(e.type)+
+        '</span></td><td class="email">'+esc(e.email||"—")+"</td><td>"+esc(e.ip||"—")+"</td></tr>";
+    }).join("") : '<tr><td colspan="4" class="empty">No activity yet.</td></tr>';
+
+    $("updated").textContent = "Updated "+new Date(d.generated_at).toLocaleTimeString();
+    $("errBanner").innerHTML = "";
+  }
+
+  async function load(){
+    var key = localStorage.getItem(KEY_STORE);
+    if(!key){ showGate(); return; }
+    try{
+      var res = await fetch(ENDPOINT, {
+        method:"POST",
+        headers:{ "x-admin-key":key, "Content-Type":"application/json" },
+        body:"{}"
+      });
+      if(res.status===401){ localStorage.removeItem(KEY_STORE); showGate("Wrong admin key — try again."); return; }
+      var d = await res.json();
+      if(!d.ok){ throw new Error(d.detail||d.error||"failed"); }
+      $("gate").style.display="none"; $("app").style.display="block";
+      render(d);
+    }catch(err){
+      $("gate").style.display="none"; $("app").style.display="block";
+      $("errBanner").innerHTML = '<div class="err-banner">Couldn\'t load data: '+esc(err.message)+
+        '. Check that the <code>admin</code> function is deployed and the secret is set.</div>';
+    }
+  }
+
+  function showGate(msg){
+    $("app").style.display="none"; $("gate").style.display="block";
+    $("gateErr").textContent = msg||"";
+    $("keyInput").value=""; $("keyInput").focus();
+  }
+
+  $("unlockBtn").addEventListener("click", function(){
+    var k=$("keyInput").value.trim();
+    if(!k){ $("gateErr").textContent="Enter the admin key."; return; }
+    localStorage.setItem(KEY_STORE,k); load();
+  });
+  $("keyInput").addEventListener("keydown", function(e){ if(e.key==="Enter") $("unlockBtn").click(); });
+  $("refreshBtn").addEventListener("click", load);
+  $("lockBtn").addEventListener("click", function(){ localStorage.removeItem(KEY_STORE); showGate("Locked."); });
+
+  load();
+</script>
+</body>
+</html>
