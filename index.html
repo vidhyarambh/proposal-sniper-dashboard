@@ -168,7 +168,7 @@
         <table>
           <thead><tr>
             <th>Email</th><th>Status</th><th>Verified</th><th>Proposals</th>
-            <th>CVs</th><th>Joined</th><th>Last active</th>
+            <th>Length</th><th>CVs</th><th>Joined</th><th>Last active</th>
           </tr></thead>
           <tbody id="usersBody"></tbody>
         </table>
@@ -268,11 +268,12 @@
         "<td>"+(u.is_paid?'<span class="badge pro">Pro</span>':'<span class="badge free">Free</span>')+"</td>"+
         "<td>"+(u.verified?'<span class="tick">✓</span>':'<span class="dash">—</span>')+"</td>"+
         "<td>"+(u.proposal_count||0)+"</td>"+
+        "<td>"+esc(u.proposal_length||"—")+"</td>"+
         "<td>"+(u.cv_count||0)+"</td>"+
         "<td>"+fmtDate(u.created_at)+"</td>"+
         "<td>"+ago(u.last_active_at)+"</td>"+
       "</tr>";
-    }).join("") : '<tr><td colspan="7" class="empty">No customers yet.</td></tr>';
+    }).join("") : '<tr><td colspan="8" class="empty">No customers yet.</td></tr>';
 
     // Purchases
     $("purchasesBody").innerHTML = d.purchases.length ? d.purchases.map(function(p){
