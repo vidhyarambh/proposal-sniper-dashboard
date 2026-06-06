@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Draft Proposal Sniper</title>
+  <style>
+    :root { --green:#14a800; --text:#1a1a1a; --muted:#555; --border:#e5e5e5; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#fafafa; color:var(--text);
+      font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.6; }
+    .wrap { max-width:760px; margin:0 auto; padding:40px 22px 80px; }
+    h1 { font-size:28px; margin:0 0 4px; }
+    .updated { color:var(--muted); font-size:14px; margin-bottom:28px; }
+    h2 { font-size:19px; margin:32px 0 8px; border-bottom:2px solid var(--green);
+      display:inline-block; padding-bottom:3px; }
+    p, li { font-size:15px; color:#222; }
+    a { color:var(--green); }
+    table { width:100%; border-collapse:collapse; margin:10px 0; font-size:14px; }
+    th, td { border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f0f7ee; }
+    code { background:#eee; padding:1px 5px; border-radius:4px; font-size:13px; }
+    .note { background:#fff8e1; border:1px solid #ffe082; padding:12px 14px;
+      border-radius:8px; font-size:14px; color:#6b5500; }
+    .card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:8px 26px 26px; }
+    footer { margin-top:30px; font-size:13px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Privacy Policy</h1>
+    <div class="updated">Draft Proposal Sniper · Last updated: June 6, 2026</div>
+
+    <div class="card">
+      <p>This Privacy Policy explains how <strong>Empire Apps</strong> ("we", "us")
+      handles information in the <strong>Draft Proposal Sniper</strong> Chrome extension
+      (the "Extension"). By installing or using the Extension you agree to this policy.</p>
+
+      <h2>1. Summary</h2>
+      <ul>
+        <li>Your <strong>résumé/CV, bio, and Groq API key are kept on your device.</strong> To draft a proposal they're sent securely to our backend for that <strong>single request</strong> — used immediately to generate your draft and <strong>not stored</strong> on our servers.</li>
+        <li>We store a small amount of <strong>account &amp; usage data</strong> (your email, an anonymous device ID, and counts) on our backend to run the free trial and paid plan.</li>
+        <li>We <strong>never access your Upwork login, password, cookies, or session.</strong></li>
+        <li>We <strong>do not sell your data.</strong></li>
+      </ul>
+
+      <h2>2. Information we store on our servers</h2>
+      <table>
+        <tr><th>Data</th><th>Why</th></tr>
+        <tr><td>Email address (from sign-up or Google sign-in)</td><td>Your account, license/Pro status, and important product updates</td></tr>
+        <tr><td>Anonymous device ID (random, generated on install)</td><td>To identify your installation and enforce the free-trial limit</td></tr>
+        <tr><td>Usage counts (proposals generated, number of CVs saved, settings like tone/length)</td><td>To operate the trial/paid limits and basic product analytics</td></tr>
+        <tr><td>Paid status &amp; license key</td><td>To unlock Pro features after purchase</td></tr>
+      </table>
+
+      <h2>3. Information stored on your device</h2>
+      <p>The following is stored locally in your browser (<code>chrome.storage.local</code>): your
+      résumé/CV text, bio, Groq API key, and your tone/length and delivery preferences. Your
+      <strong>original uploaded CV file is never uploaded</strong> — we extract its text locally on
+      your device. These items live on your device at rest. When you generate a proposal, the
+      relevant items are sent to our backend <strong>only for that one request</strong> (see Section 4)
+      and are not stored there afterward.</p>
+
+      <h2>4. Job postings &amp; AI drafting</h2>
+      <p>When you click "Draft Proposal", the Extension reads the text of the Upwork job page you are
+      viewing and sends it — together with your résumé, bio, and <em>your own</em> Groq API key — to
+      <strong>our backend</strong> (a Supabase Edge Function). Our backend uses your Groq key to call
+      the <strong>Groq</strong> AI service for that single request and returns the draft to you. We use
+      your Groq key <strong>only</strong> to make that call and <strong>do not store it</strong>; the job
+      text, résumé, and bio are processed to create your draft and are <strong>not stored on our
+      servers</strong> (we record only non-sensitive usage metadata, such as a count and the chosen
+      length). Groq's handling of the request is governed by Groq's own privacy policy.</p>
+
+      <h2>5. Payments</h2>
+      <p>Purchases are processed by <strong>Lemon Squeezy</strong> (our Merchant of Record). We do
+      <strong>not</strong> receive or store your full card details. Lemon Squeezy shares with us
+      your purchase email and subscription/license status so we can unlock Pro. See Lemon Squeezy's
+      privacy policy for how they process payment data.</p>
+
+      <h2>6. Third-party processors</h2>
+      <table>
+        <tr><th>Provider</th><th>Purpose</th></tr>
+        <tr><td>Supabase</td><td>Database &amp; authentication (stores the account/usage data in Section 2)</td></tr>
+        <tr><td>Lemon Squeezy</td><td>Payments, subscriptions, license keys</td></tr>
+        <tr><td>Groq</td><td>AI generation of your proposal draft (your API key is relayed through our backend for the request, then discarded)</td></tr>
+        <tr><td>Google</td><td>Optional "Continue with Google" sign-in (provides your verified email)</td></tr>
+      </table>
+
+      <h2>7. How we use your information</h2>
+      <ul>
+        <li>To provide and operate the Extension (drafting, accounts, trial/paid limits)</li>
+        <li>To process payments and unlock Pro features</li>
+        <li>To send essential account and product communications</li>
+        <li>To understand aggregate usage and improve the product</li>
+      </ul>
+
+      <h2>8. Data sharing</h2>
+      <p>We do not sell or rent your personal information. We share data only with the processors
+      in Section 6, strictly to provide the service, or when required by law.</p>
+
+      <h2>9. Data retention</h2>
+      <p>We keep account and usage data for as long as your account exists. You can request deletion
+      at any time (Section 11), after which we remove your personal data from our backend, except where
+      we must retain records to meet legal or accounting obligations.</p>
+
+      <h2>10. Security</h2>
+      <p>Data on our backend is protected by industry-standard measures (encrypted transport, access
+      controls, and restricted server-side keys). No system is 100% secure, but we work to protect your
+      information.</p>
+
+      <h2>11. Your rights</h2>
+      <p>Depending on your location, you may have rights to access, correct, export, or delete your
+      personal data. To exercise these, email <strong>vidhyarambhedu@gmail.com</strong>. You can also
+      sign out and stop using the Extension at any time, and uninstalling it removes the data stored
+      locally on your device.</p>
+
+      <h2>12. International users</h2>
+      <p>Your information may be processed and stored on servers located in other countries (including
+      the United States) by us and our processors. By using the Extension you consent to this transfer.</p>
+
+      <h2>13. Children</h2>
+      <p>The Extension is not directed to anyone under 18, and we do not knowingly collect data from
+      children.</p>
+
+      <h2>14. Changes</h2>
+      <p>We may update this policy. Material changes will be reflected by updating the "Last updated"
+      date above and, where appropriate, an in-product notice.</p>
+
+      <h2>15. Disclaimer</h2>
+      <p>Draft Proposal Sniper is an independent drafting assistant. It is <strong>not affiliated with,
+      endorsed by, or sponsored by Upwork</strong>, Google, Groq, Supabase, or Lemon Squeezy. "Upwork"
+      is a trademark of its respective owner. You are responsible for reviewing and submitting every
+      proposal yourself and for complying with Upwork's terms.</p>
+
+      <h2>16. Contact</h2>
+      <p>Questions? Email <strong>vidhyarambhedu@gmail.com</strong>.</p>
+
+      <footer>© 2026 Empire Apps. All rights reserved.</footer>
+    </div>
+  </div>
+</body>
+</html>
